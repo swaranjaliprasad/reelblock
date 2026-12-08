@@ -1,0 +1,75 @@
+:root {
+  --bg: #ffffff;
+  --text: #16161a;
+  --muted: #8a8a94;
+  --card: #f6f6f9;
+  --on: #16a34a;
+  --on-bg: #e8f7ee;
+  --off: #8a8a94;
+  --off-bg: #ececf0;
+  --grad: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171b;
+    --text: #f3f3f6;
+    --muted: #8e8e98;
+    --card: #222228;
+    --on-bg: #14301f;
+    --off-bg: #2c2c33;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  width: 280px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main { padding: 20px 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+header { display: flex; align-items: center; gap: 10px; }
+header img { border-radius: 10px; }
+h1 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.card {
+  width: 100%; background: var(--card); border-radius: 18px; padding: 22px 16px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+
+/* Toggle */
+.switch { position: relative; display: inline-block; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.track {
+  display: block; width: 84px; height: 46px; border-radius: 999px;
+  background: var(--off); transition: background .25s ease, box-shadow .25s ease;
+}
+.thumb {
+  position: absolute; top: 4px; left: 4px; width: 38px; height: 38px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.28);
+  transition: transform .25s cubic-bezier(.4, 1.4, .6, 1);
+}
+.switch input:checked + .track { background: var(--on); box-shadow: 0 0 0 5px color-mix(in srgb, var(--on) 22%, transparent); }
+.switch input:checked + .track .thumb { transform: translateX(38px); }
+.switch input:focus-visible + .track { outline: 2px solid #833ab4; outline-offset: 3px; }
+
+/* Status pill */
+.state {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  font-weight: 700; font-size: 13px; background: var(--off-bg); color: var(--off); transition: all .25s ease;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.card.is-on .state { background: var(--on-bg); color: var(--on); }
+.card.is-on .dot { animation: pulse 2s ease-in-out infinite; }
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+.tagline { font-size: 12px; color: var(--muted); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

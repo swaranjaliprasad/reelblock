@@ -1,0 +1,8 @@
+/* Instant, flash-free hiding. Only active while ReelBlock is ON and not in Direct Messages.
+   content.js sets html[data-reelblock="on"] / html[data-reelblock-dm]. */
+html[data-reelblock="on"]:not([data-reelblock-dm]) a[href^="/reels"],
+html[data-reelblock="on"]:not([data-reelblock-dm]) a[href*="/reel/"],
+html[data-reelblock="on"]:not([data-reelblock-dm]) a[href*="/reels/"],
+html[data-reelblock="on"]:not([data-reelblock-dm]) article:has(a[href*="/reel/"]) {
+  display: none !important;
+}
